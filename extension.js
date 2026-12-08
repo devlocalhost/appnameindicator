@@ -127,9 +127,9 @@ export default class AppNameIndicator extends Extension {
 
         if (showText) {
             this.label.text = fmt
-                .replace('{class}', cls)
-                .replace('{title}', title)
-                .replace('{name}', name)
+                .replace(/{class}/g, () => cls)
+                .replace(/{title}/g, () => title)
+                .replace(/{name}/g, () => name)
         } else {
             this.label.text = ''
         }
